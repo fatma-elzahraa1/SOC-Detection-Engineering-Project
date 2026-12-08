@@ -1,0 +1,83 @@
+SOC Detection Lab - All Splunk Detection Queries (SPL)
+=========================================================
+
+Rule 1 - Encoded PowerShell Execution
+-----------------------------------------
+index=sysmon EventCode=1 (Image="*\powershell.exe" OR Image="*\pwsh.exe")
+(CommandLine="* -e *" OR CommandLine="* -en *" OR CommandLine="* -enc *" OR CommandLine="* -enco*" OR CommandLine="* -ec *")
+NOT CommandLine="* -Encoding *"
+| table _time, host, User, ParentImage, CommandLine
+
+
+Rule 2 - New User Created via net.exe
+-----------------------------------------
+index=sysmon EventCode=1 (Image="*\net.exe" OR Image="*\net1.exe" OR OriginalFileName="net.exe" OR OriginalFileName="net1.exe")
+CommandLine="*user*" CommandLine="*add*"
+| table _time, host, User, ParentImage, Image, CommandLine
+
+
+Rule 3 - Eventlog Clearing / Config Tampering
+-----------------------------------------
+index=sysmon EventCode=1
+((Image="*\wevtutil.exe" OR OriginalFileName="wevtutil.exe") (CommandLine="*clear-log *" OR CommandLine="* cl *" OR CommandLine="*set-log *" OR CommandLine="* sl *" OR CommandLine="*lfn:*")))
+OR ((Image="*\powershell.exe" OR Image="*\powershell_ise.exe" OR Image="*\pwsh.exe") (CommandLine="*Clear-EventLog *" OR CommandLine="*Remove-EventLog *" OR CommandLine="*Limit-EventLog *" OR CommandLine="*Clear-WinEvent *"))
+OR ((Image="*\powershell.exe" OR Image="*\pwsh.exe" OR Image="*\wmic.exe") CommandLine="*ClearEventLog*")
+NOT (ParentImage="*\msiexec.exe" CommandLine="* sl *")
+| table _time, host, User, ParentImage, Image, CommandLine
+
+
+Rule 4 - PsExec Service Start (Lateral Movement)
+-----------------------------------------
+index=wineventlog host=DESKTOP-DI2GMCC EventCode=7045 Message="*PSEXESVC*"
+| table _time, host, Message
+
+
+Rule 5 - Account/Group Discovery via net.exe
+-----------------------------------------
+index=sysmon EventCode=1 (Image="*\net.exe" OR Image="*\net1.exe" OR OriginalFileName="net.exe" OR OriginalFileName="net1.exe")
+((CommandLine="* group *" OR CommandLine="* localgroup *") (CommandLine="*domain admins*" OR CommandLine="* administrator*" OR CommandLine="*enterprise admins*" OR CommandLine="*Remote Desktop Users*" OR CommandLine="* /do*") NOT CommandLine="*/add*")
+OR (CommandLine="* accounts *" CommandLine="* /do*")
+NOT ParentImage="*\net.exe"
+| table _time, host, User, ParentImage, Image, CommandLine
+
+
+Rule 6 - Suspicious Certutil Command (Ingress Tool Transfer)
+-----------------------------------------
+index=sysmon EventCode=1 (Image="*\certutil.exe" OR OriginalFileName="CertUtil.exe")
+(CommandLine="*urlcache *" OR CommandLine="*verifyctl *" OR CommandLine="*URL *")
+CommandLine="*http*"
+| table _time, host, User, ParentImage, Image, CommandLine
+
+
+Rule 7 - Suspicious SYSTEM User Process Creation
+-----------------------------------------
+index=sysmon EventCode=1 (IntegrityLevel="System" OR IntegrityLevel="S-1-16-16384") (User="*AUTHORI*" OR User="*AUTORI*")
+((Image="*\calc.exe") OR (Image="*\cscript.exe") OR (Image="*\forfiles.exe") OR (Image="*\hh.exe") OR (Image="*\mshta.exe") OR (Image="*\ping.exe") OR (Image="*\wscript.exe")
+OR (CommandLine="*net user *") OR (CommandLine="* -NoP *") OR (CommandLine="* -W Hidden *") OR (CommandLine="*vssadmin delete shadows*") OR (CommandLine="*reg SAVE HKLM*")
+OR (CommandLine="*sekurlsa::*") OR (CommandLine="*privilege::*") OR (CommandLine="*lsadump::*") OR (CommandLine="*kerberos::*") OR (CommandLine="*mimikatz*"))
+NOT (CommandLine="*ping*127.0.0.1*-n*")
+| table _time, host, User, IntegrityLevel, ParentImage, Image, CommandLine
+
+
+Rule 8 - NTFS Alternate Data Stream Creation via Type Command
+-----------------------------------------
+index=sysmon EventCode=1
+CommandLine="*txt:*"
+(CommandLine="*type *" CommandLine="* > *")
+OR ((CommandLine="*makecab *" CommandLine="*.cab*") OR (CommandLine="*reg *" CommandLine="* export *"))
+| table _time, host, User, ParentImage, Image, CommandLine
+
+
+Rule 9 - Hydra Brute Force Tool Usage
+-----------------------------------------
+index=sysmon EventCode=1
+CommandLine="*-u *" CommandLine="*-p *"
+(CommandLine="*^USER^*" OR CommandLine="*^PASS^*")
+| table _time, host, User, ParentImage, Image, CommandLine
+
+
+Rule 10 - Data Staged via Compress-Archive
+-----------------------------------------
+index=wineventlog host=DESKTOP-DI2GMCC EventCode=4104 Message="*Compress-Archive*"
+(Message="*-DestinationPath $env:TEMP*" OR Message="*\AppData\Local\Temp\*" OR Message="*:\Windows\Temp\*")
+| table _time, host, Message

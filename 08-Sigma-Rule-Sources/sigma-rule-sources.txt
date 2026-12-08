@@ -1,0 +1,29 @@
+Rule 1 — Suspicious Execution of Powershell with Base64 (id: fb843269-508c-4b76-8b8d-88679db22ce7)
+https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_powershell_encode.yml
+
+Rule 2 — New User Created Via Net.EXE (id: cd219ff3-fa99-45d4-8380-a7d15116c6dc)
+https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_net_user_add.yml
+
+Rule 3 — Suspicious Eventlog Clearing or Configuration Change Activity (id: cc36992a-4671-4f21-a91d-6c2b72a2edf5)
+https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_eventlog_clear.yml
+
+Rule 4 — PsExec Service Installation (id: 42c575ea-e41e-41f1-b248-8093c3e82a28)
+https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/system/service_control_manager/win_system_service_install_sysinternals_psexec.yml
+
+Rule 5 — Suspicious Group And Account Reconnaissance Activity Using Net.EXE (id: d95de845-b83c-4a9a-8a6a-4fc802ebf6c0)
+https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_net_groups_and_accounts_recon.yml
+
+Rule 6 — Suspicious Download Via Certutil.EXE (id: 19b08b1c-861d-4e75-a1ef-ea0c1baf202b)
+https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_certutil_download.yml
+
+Rule 7 — Suspicious SYSTEM User Process Creation (id: 2617e7ed-adb7-40ba-b0f3-8f9945fe6c09)
+https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_system_user_anomaly.yml
+
+Rule 8 — Execute From Alternate Data Streams (id: 7f43c430-5001-4f8b-aaa9-c3b88f18fa5c)
+https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_alternate_data_streams.yml
+
+Rule 9 — HackTool - Hydra Password Bruteforce Execution (id: aaafa146-074c-11eb-adc1-0242ac120002)
+https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_hktl_hydra.yml
+
+Rule 10 — Zip A Folder With PowerShell For Staging In Temp - PowerShell Script (id: b7a3c9a3-09ea-4934-8864-6a32cacd98d9)
+https://github.com/SigmaHQ/sigma/blob/master/rules/windows/powershell/powershell_script/posh_ps_susp_zip_compress.yml

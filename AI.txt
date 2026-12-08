@@ -1,0 +1,8 @@
+cd "C:\Users\Raya\Documents\SOC-Project\11-AI-Ollama"
+streamlit run app.py
+
+
+
+
+cd "C:\Users\Raya\Documents\SOC-Project\Case-Management"
+python -m streamlit run dashboard_app.py --server.port 8502

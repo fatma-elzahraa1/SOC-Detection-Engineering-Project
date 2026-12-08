@@ -1,0 +1,2 @@
+cd "C:\Users\Raya\Documents\SOC-Project\11-AI-Ollama"
+python -m streamlit run app.py
