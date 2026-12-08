@@ -5,15 +5,6 @@
 Splunk · Sysmon · Sigma · Shuffle SOAR · Telegram · Streamlit · Ollama (local AI)
 
 
-<p align="center">
-<img src="https://img.shields.io/badge/Detection%20Rules-10-blue" alt="rules">
-<img src="https://img.shields.io/badge/MITRE%20ATT%26CK-mapped-red" alt="mitre">
-<img src="https://img.shields.io/badge/SIEM-Splunk-black" alt="splunk">
-<img src="https://img.shields.io/badge/SOAR-Shuffle-orange" alt="shuffle">
-<img src="https://img.shields.io/badge/AI-Ollama%20llama3.2-green" alt="ollama">
-</p>
-
----
 
 ## 📌 Overview
 
