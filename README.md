@@ -1,4 +1,4 @@
-<h1 align="center">🛡️ SOC Detection Engineering Project</h1>
+<h1 align="center"> SOC Detection Engineering Project</h1>
 
 <p align="center">
 <b>Graduation Project — Digital Egypt Pioneers Initiative (Rowad Masr Al-Raqmeya)</b><br>
@@ -6,7 +6,7 @@ Splunk · Sysmon · Sigma · Shuffle SOAR · Telegram · Streamlit · Ollama (lo
 
 
 
-## 📌 Overview
+## Overview
 
 This project is a hands-on **Security Operations Center (SOC)** detection engineering project that covers the **full detection lifecycle**:
 
@@ -16,7 +16,7 @@ This project is a hands-on **Security Operations Center (SOC)** detection engine
 4. **Track** cases and SOC metrics (MTTD / MTTR / SLA) in a live dashboard.
 5. **Triage** alerts with a local AI assistant and written incident reports.
 
-## 🗺️ Architecture
+##  Architecture
 
 ```
  Windows 10 VM (Sysmon)  ──logs──►  Splunk (SIEM)  ──alert webhook──►  Shuffle (SOAR)
@@ -29,7 +29,7 @@ This project is a hands-on **Security Operations Center (SOC)** detection engine
                                                                          (MTTD / MTTR / SLA)
 ```
 
-## 🧪 Lab Infrastructure
+## Lab Infrastructure
 
 | Component | Role |
 |---|---|
@@ -40,7 +40,7 @@ This project is a hands-on **Security Operations Center (SOC)** detection engine
 | **Shuffle** | SOAR platform: Telegram notifications + case creation |
 | **Ollama (llama3.2:1b)** | Local LLM used by the AI triage assistant |
 
-## 🎯 Detection Rules
+## Detection Rules
 
 All 10 rules come from the official [SigmaHQ](https://github.com/SigmaHQ/sigma) repository and were translated to Splunk SPL. Each rule was validated with a **real attack simulation**, a **working Splunk detection**, and a **false-positive tuning pass**.
 
@@ -57,7 +57,7 @@ All 10 rules come from the official [SigmaHQ](https://github.com/SigmaHQ/sigma) 
 | 9 | Hydra Brute Force Execution | `T1110 / T1110.001` | Credential Access | High | [Docs](01-Detection-Rules/Rule9-Hydra-BruteForce/Rule9-Hydra-BruteForce.md) |
 | 10 | Data Staged via Compress-Archive | `T1074.001` | Collection | Low / High | [Docs](01-Detection-Rules/Rule10-DataStaged-CompressArchive/Rule10-DataStaged-CompressArchive.md) |
 
-### 🔍 Rule evidence (click a rule to expand)
+### Rule evidence (click a rule to expand)
 
 Each rule folder contains the Sigma YAML, the final SPL query, the attack simulation, tuning evidence and all screenshots.
 
@@ -221,7 +221,7 @@ A Streamlit dashboard that reads cases from Shuffle and shows **MTTD, MTTR, fals
 <p align="center"><img src="04-Case-Management/Screenshots/03-case-management-dashboard.png" width="850" alt="SOC Case Management Dashboard"><br><sub><i>SOC Case Management Dashboard</i></sub></p>
 <table><tr><td align="center" valign="top"><a href="04-Case-Management/Screenshots/01-case-record-datastore.png"><img src="04-Case-Management/Screenshots/01-case-record-datastore.png" width="300" alt="Case record in the Shuffle Datastore"></a><br><sub>Case record in the Shuffle Datastore</sub></td><td align="center" valign="top"><a href="04-Case-Management/Screenshots/02-metrics-dashboard.png"><img src="04-Case-Management/Screenshots/02-metrics-dashboard.png" width="300" alt="Metrics dashboard"></a><br><sub>Metrics dashboard</sub></td></tr></table>
 
-## 🧠 AI Triage Assistant
+## AI Triage Assistant
 
 A local, privacy-friendly assistant (**Streamlit + Ollama `llama3.2:1b`**) that checks Splunk every 15 seconds, picks up new alerts, and produces an **AI analysis**: severity assessment and a recommended next action for the analyst.
 
@@ -241,13 +241,13 @@ Three worked reports covering the full process: alert → investigation → root
 | [Alert #2](06-Triage-Reports/Triage-Report-Alert2-Rule4-PsExec.md) | Rule 4 — PsExec lateral movement | Critical |
 | [Alert #3](06-Triage-Reports/Triage-Report-Alert3-Rule10-DataStaging.md) | Rule 10 — Data staging | High |
 
-## 🧭 MITRE ATT&CK Coverage
+## MITRE ATT&CK Coverage
 
 The rules are mapped to MITRE ATT&CK techniques across Execution, Persistence, Defense Evasion, Lateral Movement, Discovery, Command & Control, Credential Access and Collection. The Navigator layer is in [`07-Threat-Intel-MITRE`](07-Threat-Intel-MITRE/).
 
 <p align="center"><img src="07-Threat-Intel-MITRE/layer-v2.svg" width="850" alt="MITRE ATT&CK Navigator layer"><br><sub><i>MITRE ATT&CK Navigator layer</i></sub></p>
 
-## 🚀 How to Run the Tools
+## How to Run the Tools
 
 Credentials are **never hardcoded**; they are read from environment variables. Copy `.env.example` (in `04-Case-Management/` and `05-AI-Triage-Assistant/`) and fill in your own values.
 
@@ -276,14 +276,3 @@ streamlit run 05-AI-Triage-Assistant/app.py
 ├── 08-Sigma-Rule-Sources/     Original SigmaHQ links for every rule
 ├── Detection-Rules-Queries.txt
 └── INDEX.md
-```
-
-## 🔭 Future Work
-
-- Rebuild automated **VirusTotal URL enrichment** in a separate workflow and reintroduce it safely.
-- Full end-to-end re-test of all 10 rules in one pass.
-- Final project report and live demonstration.
-
-## 🙏 Credits
-
-All detection rules are sourced from the official [SigmaHQ](https://github.com/SigmaHQ/sigma) project (see [`08-Sigma-Rule-Sources`](08-Sigma-Rule-Sources/sigma-rule-sources.txt)), adapted to Splunk SPL.
