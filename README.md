@@ -3,7 +3,7 @@
 <p align="center">
 <b>Graduation Project — Digital Egypt Pioneers Initiative (Rowad Masr Al-Raqmeya)</b><br>
 Splunk · Sysmon · Sigma · Shuffle SOAR · Telegram · Streamlit · Ollama (local AI)
-</p>
+
 
 <p align="center">
 <img src="https://img.shields.io/badge/Detection%20Rules-10-blue" alt="rules">
