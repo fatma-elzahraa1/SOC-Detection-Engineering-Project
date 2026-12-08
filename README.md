@@ -1,4 +1,4 @@
-SOC Detection Lab - Graduation Project
+﻿SOC Detection Engineering Project - Graduation Project
 Digital Egypt Pioneers Initiative (Rowad Masr Al-Raqmeya)
 
 Overview
@@ -8,7 +8,7 @@ demonstrate the full detection lifecycle: generating real attack telemetry, writ
 detection rules against that telemetry, automating alert response, and tracking/triaging the
 resulting cases.
 
-Lab Infrastructure
+Project Infrastructure
 -------------------
 - Splunk (SIEM): central log ingestion, search (SPL), and alerting.
 - Sysmon: endpoint telemetry source (process creation, etc.) on the Windows victim host.
@@ -79,3 +79,4 @@ Credit / Sourcing
 -------------------
 All Sigma detection rules are sourced verbatim (with documented adaptation to Splunk SPL) from
 the official SigmaHQ project: https://github.com/SigmaHQ/sigma
+
